@@ -1,0 +1,12 @@
+{
+  "name": "driving-sound-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MVP for driving behavior sound discovery with Cyanite.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

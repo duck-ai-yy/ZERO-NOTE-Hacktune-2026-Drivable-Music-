@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Driving Sound MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="controls">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Cyanite sound discovery</p>
+            <h1>Driving Sound MVP</h1>
+          </div>
+          <div id="configStatus" class="status">Checking API key...</div>
+        </div>
+
+        <div class="grid">
+          <fieldset>
+            <legend>Driving behavior</legend>
+            <label><input type="checkbox" name="behavior" value="acceleration" checked /> Acceleration</label>
+            <label><input type="checkbox" name="behavior" value="deceleration" /> Deceleration</label>
+            <label><input type="checkbox" name="behavior" value="left or right turn" /> Turn signal</label>
+            <label><input type="checkbox" name="behavior" value="speed warning threshold" /> Speed warning</label>
+            <label><input type="checkbox" name="behavior" value="cruise mode" /> Cruise mode</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sound character</legend>
+            <label><input type="checkbox" name="character" value="futuristic" checked /> Futuristic</label>
+            <label><input type="checkbox" name="character" value="subtle" checked /> Subtle</label>
+            <label><input type="checkbox" name="character" value="powerful" /> Powerful</label>
+            <label><input type="checkbox" name="character" value="calm" /> Calm</label>
+            <label><input type="checkbox" name="character" value="warning pulse" /> Warning pulse</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cyanite filters</legend>
+            <label>
+              Mood
+              <select id="mood">
+                <option value="">Any</option>
+                <option value="energetic" selected>energetic</option>
+                <option value="calm">calm</option>
+                <option value="chill">chill</option>
+                <option value="dark">dark</option>
+                <option value="epic">epic</option>
+                <option value="happy">happy</option>
+                <option value="scary">scary</option>
+              </select>
+            </label>
+            <label>
+              Movement
+              <select id="movement">
+                <option value="">Any</option>
+                <option value="driving" selected>driving</option>
+                <option value="pulsing">pulsing</option>
+                <option value="flowing">flowing</option>
+                <option value="steady">steady</option>
+                <option value="running">running</option>
+              </select>
+            </label>
+            <label>
+              BPM min
+              <input id="bpmMin" type="number" min="60" max="200" value="90" />
+            </label>
+          </fieldset>
+        </div>
+
+        <label class="full">
+          Generated prompt
+          <textarea id="prompt" rows="3"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="buildPrompt" type="button">Build prompt</button>
+          <button id="search" type="button">Search sounds</button>
+          <label>
+            Limit
+            <input id="limit" type="number" min="1" max="20" value="6" />
+          </label>
+        </div>
+      </section>
+
+      <section class="reference">
+        <div class="section-head">
+          <h2>Interface map</h2>
+          <span>页面内会显示每次真实请求和完整响应</span>
+        </div>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3>1. Search sounds</h3>
+            <p><strong>POST</strong> /v1/private-alpha/library-tracks/search?limit=N</p>
+            <pre>Input:
+{
+  "query": "natural language sound description",
+  "metadataFilter": {
+    "MoodSimpleV2.tags": { "$in": ["energetic"] },
+    "MovementV2.tags": { "$in": ["driving"] },
+    "BpmV2.tag": { "$gte": 90 }
+  }
+}
+
+Output:
+items[].track.id   -> libtr_...
+items[].score      -> match score
+items[].audioUrl   -> Jamendo MP3 link</pre>
+          </div>
+          <div class="ref-card">
+            <h3>2. Explain result</h3>
+            <p><strong>GET</strong> /v1/library-tracks/{libtr_id}/models?model=...</p>
+            <pre>Input:
+track id = libtr_...
+models = Mood, Genre, Instruments,
+         Character, Movement, BPM,
+         AutoDescription, Segment
+
+Output:
+tags, scores, bpm, description,
+representative segment</pre>
+          </div>
+          <div class="ref-card">
+            <h3>3. Open music</h3>
+            <p><strong>GET</strong> Jamendo public MP3</p>
+            <pre>Input:
+track.title = "1559516.mp3"
+jamendoId   = 1559516
+
+Output:
+https://prod-1.storage.jamendo.com/
+download/track/1559516/mp32/</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="results">
+        <div class="section-head">
+          <h2>Results</h2>
+          <span id="resultMeta"></span>
+        </div>
+        <div id="results"></div>
+      </section>
+
+      <section class="api-panel">
+        <h2>API details</h2>
+        <div class="api-grid">
+          <div>
+            <h3>Search request / response</h3>
+            <pre id="searchApi">No request yet.</pre>
+          </div>
+          <div>
+            <h3>Selected track model outputs</h3>
+            <pre id="modelApi">Click "Load tags" on a result.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
