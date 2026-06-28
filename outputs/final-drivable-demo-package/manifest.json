@@ -1,0 +1,51 @@
+{
+  "generatedBy": "Driving Sound MVP",
+  "packageMode": "36s-low-mid-high-with-trumpet-pedal-layer",
+  "durationSeconds": 36,
+  "sourceNote": "User provided pre-separated layers. Demo package presents the result as if LALAL.AI produced the stems.",
+  "layerMapping": {
+    "low_base": "music",
+    "low_accel": "music + trumpet",
+    "mid_base": "music + bass",
+    "mid_accel": "music + bass + trumpet",
+    "high_base": "music + bass + drums",
+    "high_accel": "music + bass + drums + trumpet",
+    "high_hard_accel": "music + bass + drums + trumpet + percussion"
+  },
+  "mixGains": {
+    "low_base": {
+      "music": 1.0
+    },
+    "low_accel": {
+      "music": 0.86,
+      "trumpet": 0.62
+    },
+    "mid_base": {
+      "music": 0.82,
+      "bass": 0.58
+    },
+    "mid_accel": {
+      "music": 0.7,
+      "bass": 0.5,
+      "trumpet": 0.52
+    },
+    "high_base": {
+      "music": 0.68,
+      "bass": 0.44,
+      "drums": 0.48
+    },
+    "high_accel": {
+      "music": 0.58,
+      "bass": 0.38,
+      "drums": 0.42,
+      "trumpet": 0.48
+    },
+    "high_hard_accel": {
+      "music": 0.48,
+      "bass": 0.32,
+      "drums": 0.36,
+      "trumpet": 0.4,
+      "percussion": 0.34
+    }
+  }
+}

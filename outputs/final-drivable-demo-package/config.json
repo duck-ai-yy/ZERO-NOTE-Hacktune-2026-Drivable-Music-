@@ -1,0 +1,69 @@
+{
+  "title": "Latin Sunrise",
+  "artist": "IAL",
+  "speed_groups": [
+    {
+      "name": "Low Speed",
+      "layers": [
+        {
+          "file": "audiofiles/low_base.wav",
+          "name": "low_base"
+        },
+        {
+          "file": "audiofiles/low_accel.wav",
+          "name": "low_accel"
+        }
+      ]
+    },
+    {
+      "name": "Mid Speed",
+      "layers": [
+        {
+          "file": "audiofiles/mid_base.wav",
+          "name": "mid_base"
+        },
+        {
+          "file": "audiofiles/mid_accel.wav",
+          "name": "mid_accel"
+        }
+      ]
+    },
+    {
+      "name": "High Speed",
+      "layers": [
+        {
+          "file": "audiofiles/high_base.wav",
+          "name": "high_base"
+        },
+        {
+          "file": "audiofiles/high_accel.wav",
+          "name": "high_accel"
+        },
+        {
+          "file": "audiofiles/high_hard_accel.wav",
+          "name": "high_hard_accel"
+        }
+      ]
+    }
+  ],
+  "mixer": {
+    "speed_thresholds": [
+      25,
+      50
+    ],
+    "pedal_thresholds": [
+      [
+        20
+      ],
+      [
+        20
+      ],
+      [
+        20,
+        60
+      ]
+    ],
+    "brake_threshold": 1
+  },
+  "playable": true
+}
