@@ -248,7 +248,7 @@ export function MascotSvg({
     <div className={`flex justify-center items-center ${sizeClass}`} id={`mascot-svg-${profileId}`}>
       <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="filter drop-shadow-sm select-none">
         
-        {/* Ambient background aura glow */}
+        {/* Ambient background glow */}
         <circle cx="50" cy="54" r="34" fill={skinColor} opacity={isFeatureless ? "0.15" : "0.35"} />
 
         {/* Headphone Band */}

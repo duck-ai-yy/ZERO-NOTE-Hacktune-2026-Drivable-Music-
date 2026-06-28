@@ -235,7 +235,7 @@ export default function MusicPlayer({
               {currentTrack.title}
             </h3>
             <p className="text-[10px] text-zinc-400 font-mono mt-0.5 truncate flex items-center gap-1">
-              <span>{currentTrack.artist === "Aura Synthesizer" ? "✧ AI Synth" : currentTrack.artist}</span>
+              <span>{currentTrack.artist === "Zero Note Synthesizer" ? "✧ AI Synth" : currentTrack.artist}</span>
               <span className="text-zinc-300">•</span>
               <span className="uppercase">{currentTrack.synthesis.key} {currentTrack.synthesis.scale}</span>
             </p>

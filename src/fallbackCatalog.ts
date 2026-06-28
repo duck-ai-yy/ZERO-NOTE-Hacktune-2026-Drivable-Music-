@@ -8,8 +8,8 @@ import { Track, MoodInput, RecommendationResponse } from './types';
 export const DRIVABLE_DEMO_TRACK: Track = {
   id: "drivable-demo-final",
   title: "Latin Sunrise",
-  artist: "Drivable Music x LALAL.AI x Cyanite",
-  album: "Hackatune 2026 Drivable Music Package",
+  artist: "Zero Note x LALAL.AI x Cyanite",
+  album: "Hackatune 2026 Zero Note Package",
   coverUrl: "",
   audioUrl: "/audio/latin-sunrise-full-mix.wav",
   duration: 36,
@@ -343,7 +343,7 @@ export function generateLocalRecommendations(input: MoodInput): RecommendationRe
   }
 
   let moodDetected = "Cozy Calm";
-  let explanation = "We've crafted a custom calming soundscape using local synth parameters to keep your aura bright.";
+  let explanation = "We've crafted a custom calming soundscape using local synth parameters to shape your Zero Note mix.";
   let selectedCatalogIds: string[] = [];
 
   const isUpbeat = energyVal > 0.65;

@@ -31,7 +31,7 @@ export default function App() {
   // Music taste profile states (persisted via localStorage)
   const [history, setHistory] = useState<Track[]>(() => {
     try {
-      const stored = localStorage.getItem('aura_listening_history');
+      const stored = localStorage.getItem('zero_note_listening_history') || localStorage.getItem('aura_listening_history');
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -39,7 +39,7 @@ export default function App() {
   });
 
   const [activeProfileId, setActiveProfileId] = useState<string>(() => {
-    return localStorage.getItem('aura_active_profile_id') || 'fuchsia-latinpop';
+    return localStorage.getItem('zero_note_active_profile_id') || localStorage.getItem('aura_active_profile_id') || 'fuchsia-latinpop';
   });
 
   const activeProfile = MASCOT_PROFILES.find(p => p.id === activeProfileId) || MASCOT_PROFILES[0];
@@ -50,7 +50,7 @@ export default function App() {
       const filtered = prev.filter(t => t.id !== track.id);
       const updated = [track, ...filtered].slice(0, 30);
       try {
-        localStorage.setItem('aura_listening_history', JSON.stringify(updated));
+        localStorage.setItem('zero_note_listening_history', JSON.stringify(updated));
       } catch (e) {
         console.warn("localStorage save failed:", e);
       }
@@ -61,7 +61,7 @@ export default function App() {
   const handleSetActiveProfileId = (id: string) => {
     setActiveProfileId(id);
     try {
-      localStorage.setItem('aura_active_profile_id', id);
+      localStorage.setItem('zero_note_active_profile_id', id);
     } catch (e) {
       console.warn("localStorage save failed:", e);
     }
@@ -188,7 +188,7 @@ export default function App() {
         });
 
         if (!res.ok) {
-          throw new Error('Server busy, failed to generate Aura Map.');
+          throw new Error('Server busy, failed to generate Zero Note map.');
         }
 
         data = await res.json();
@@ -205,8 +205,8 @@ export default function App() {
 
       if (data && data.tracks && data.tracks.length > 0) {
         setRecommendedTracks(data.tracks);
-        setMoodDetected(data.moodDetected || 'Personal Aura');
-        setExplanation(data.explanation || 'Custom Audience Aura Music System');
+        setMoodDetected(data.moodDetected || 'Personal Drive Mix');
+        setExplanation(data.explanation || 'Custom Zero Note music system');
         
         // Transition views
         setCurrentView('graph');
@@ -237,11 +237,11 @@ export default function App() {
     try {
       setError(null);
       const res = await fetch('/api/demo-pipeline/start', { method: 'POST' });
-      if (!res.ok) throw new Error('Failed to start Drivable package pipeline.');
+      if (!res.ok) throw new Error('Failed to start Zero Note package pipeline.');
       const job: DemoPipelineJob = await res.json();
       setDemoPipelineJob(job);
     } catch (err: any) {
-      setError(err.message || 'Failed to start Drivable package pipeline');
+      setError(err.message || 'Failed to start Zero Note package pipeline');
     }
   };
 
@@ -251,11 +251,11 @@ export default function App() {
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(`/api/demo-pipeline/${demoPipelineJob.id}`);
-        if (!res.ok) throw new Error('Failed to refresh Drivable package status.');
+        if (!res.ok) throw new Error('Failed to refresh Zero Note package status.');
         const nextJob: DemoPipelineJob = await res.json();
         setDemoPipelineJob(nextJob);
       } catch (err: any) {
-        setError(err.message || 'Failed to refresh Drivable package status');
+        setError(err.message || 'Failed to refresh Zero Note package status');
       }
     }, 650);
 

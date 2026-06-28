@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Disc, Sliders, Play, User, RefreshCw, Send, Check, Heart, Camera } from 'lucide-react';
+import { Sparkles, Disc, Sliders, Play, User, RefreshCw, Send, Check, Heart } from 'lucide-react';
 import { Track, MoodInput, UserTaste } from '../types';
 import { MascotSvg, MASCOT_PROFILES, calculatePersonaMatches, getProfileTheme } from './MascotProfiles';
 
@@ -113,57 +113,22 @@ export default function DialHome({
   const profileSub = 'FUCHSIA FUEGO';
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
 
-  // New camera-scrolling-calibration states
-  const [calibrationState, setCalibrationState] = useState<'idle' | 'camera_scanning' | 'roulette_scrolling' | 'calibrated'>(() => {
-    return localStorage.getItem('aura_is_calibrated') === 'true' ? 'calibrated' : 'idle';
-  });
+  const [onboardingState, setOnboardingState] = useState<'welcome' | 'roulette_scrolling' | 'calibrated'>('welcome');
 
   const [rouletteOffset, setRouletteOffset] = useState(0);
   const [rouletteItems, setRouletteItems] = useState<typeof MASCOT_PROFILES>([]);
-  const [scannedResultProfile, setScannedResultProfile] = useState<typeof MASCOT_PROFILES[0] | null>(null);
-  
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
 
-  // Camera scanning effect
   useEffect(() => {
-    if (calibrationState === 'camera_scanning') {
-      let activeStream: MediaStream | null = null;
-      
-      navigator.mediaDevices.getUserMedia({ video: { width: 400, height: 400, facingMode: 'user' } })
-        .then(stream => {
-          activeStream = stream;
-          streamRef.current = stream;
-          if (videoRef.current) {
-            videoRef.current.srcObject = stream;
-          }
-        })
-        .catch(err => {
-          console.error("Camera access failed:", err);
-          // Gracefully fallback to roulette directly
-          setCalibrationState('roulette_scrolling');
-        });
-
-      // Scan for 3 seconds, then start rolling
-      const timer = setTimeout(() => {
-        if (activeStream) {
-          activeStream.getTracks().forEach(track => track.stop());
-        }
-        setCalibrationState('roulette_scrolling');
-      }, 3000);
-
-      return () => {
-        clearTimeout(timer);
-        if (activeStream) {
-          activeStream.getTracks().forEach(track => track.stop());
-        }
-      };
-    }
-  }, [calibrationState]);
+    if (onboardingState !== 'welcome') return;
+    const timer = window.setTimeout(() => {
+      setOnboardingState('roulette_scrolling');
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [onboardingState]);
 
   // Roulette scrolling effect
   useEffect(() => {
-    if (calibrationState === 'roulette_scrolling') {
+    if (onboardingState === 'roulette_scrolling') {
       // Build repeated elements to create rolling list effect
       const items = [
         ...MASCOT_PROFILES, 
@@ -176,7 +141,6 @@ export default function DialHome({
       
       // Always target the Latin Pop Star profile!
       const chosenProfile = MASCOT_PROFILES.find(p => p.id === 'fuchsia-latinpop') || MASCOT_PROFILES[MASCOT_PROFILES.length - 1];
-      setScannedResultProfile(chosenProfile);
 
       const targetProfileIndex = MASCOT_PROFILES.findIndex(p => p.id === chosenProfile.id);
       // Target index is situated in the 3rd copy (e.g. MASCOT_PROFILES.length * 2 + targetProfileIndex)
@@ -242,8 +206,7 @@ export default function DialHome({
         setTimeout(() => playTickSound(659.25, 0.25, 0.06), 100); // E5
 
         setActiveProfileId(chosenProfile.id);
-        localStorage.setItem('aura_is_calibrated', 'true');
-        setCalibrationState('calibrated');
+        setOnboardingState('calibrated');
       }, 3050);
 
       return () => {
@@ -255,7 +218,7 @@ export default function DialHome({
         } catch (e) {}
       };
     }
-  }, [calibrationState, setActiveProfileId]);
+  }, [onboardingState, setActiveProfileId]);
 
   const matchResults = calculatePersonaMatches(history);
 
@@ -294,79 +257,32 @@ export default function DialHome({
       {/* MAIN CONTAINER: Responsive layout, centering the mascot and bottom scroller */}
       <div className="flex-1 w-full max-w-4xl mx-auto flex flex-col justify-center items-center py-2 gap-6" id="cover-layout-columns">
         
-        {/* Centered Mascot Block with Interactive Face-Scan & Roulette Sequence */}
+        {/* Centered Mascot Block with Welcome & Persona Selection Sequence */}
         <div className="w-full flex flex-col items-center justify-center py-6" id="mascot-centered-block">
           
-          {calibrationState === 'idle' && (
-            <div className="flex flex-col items-center justify-center py-4 shrink-0 animate-fade-in" id="row-top-mascot-idle">
-              {/* Clickable grey character to prompt camera calibration */}
-              <div 
-                onClick={() => setCalibrationState('camera_scanning')}
-                className="cursor-pointer group relative transition-all hover:scale-105 active:scale-95 duration-300 flex flex-col items-center justify-center"
-                title="Click to activate aura detection!"
-              >
-                {/* Visual ripple beacon behind grey character to encourage clicking */}
+          {onboardingState === 'welcome' && (
+            <div className="flex flex-col items-center justify-center py-4 shrink-0 animate-fade-in" id="row-top-mascot-welcome">
+              <div className="relative transition-all duration-300 flex flex-col items-center justify-center">
                 <div className="absolute inset-0 bg-zinc-400/20 rounded-full animate-ping pointer-events-none scale-75" />
                 <MascotSvg profileId="featureless-grey" sizeClass="w-48 h-48 md:w-56 md:h-56 filter grayscale opacity-95 group-hover:opacity-100 transition-opacity" />
-                
-                {/* Floating click indicator */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/85 backdrop-blur-xs text-[10px] text-white font-mono uppercase tracking-widest px-3 py-1.5 opacity-100 group-hover:scale-105 transition-all whitespace-nowrap border border-white/20 shadow-lg flex items-center gap-1.5 rounded-none">
-                  <Camera className="w-3.5 h-3.5 animate-pulse text-zinc-300" />
-                  TAP TO ACTIVATE
+                  <Sparkles className="w-3.5 h-3.5 animate-pulse text-zinc-300" />
+                  HELLO, THERE!
                 </div>
               </div>
               
               <div className="text-center mt-5" id="mascot-profile-text">
                 <span className="text-xs font-mono tracking-[0.2em] uppercase text-zinc-500 font-bold block">
-                  UNIDENTIFIED AURA
+                  ZERO NOTE IS WAKING UP
                 </span>
                 <span className="text-[10px] font-mono tracking-wider uppercase text-zinc-400 mt-1.5 block">
-                  Click the character to scan face & calibrate persona
+                  Selecting your default driving persona...
                 </span>
               </div>
             </div>
           )}
 
-          {calibrationState === 'camera_scanning' && (
-            <div className="flex flex-col items-center justify-center py-4 shrink-0 animate-fade-in" id="row-top-mascot-scanning">
-              {/* Camera Circular Window in exactly the same size as the Mascot */}
-              <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-2 border-black bg-zinc-950 flex items-center justify-center shadow-lg">
-                <video 
-                  ref={videoRef} 
-                  autoPlay 
-                  playsInline 
-                  muted 
-                  className="w-full h-full object-cover rounded-full transform scale-x-[-1]" 
-                />
-                
-                {/* Cyber Scanner Laser Lines */}
-                <div className="absolute left-0 right-0 h-0.5 bg-emerald-400/80 shadow-[0_0_8px_#34d399] animate-bounce pointer-events-none z-10" />
-                
-                {/* Grid layout decoration overlay for premium sci-fi feel */}
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.05)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-                
-                {/* Center scan scope outline */}
-                <div className="absolute w-36 h-36 border border-emerald-500/20 rounded-full animate-pulse-slow pointer-events-none" />
-                
-                {/* Live scanner status overlay */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/90 text-[8px] text-emerald-400 font-mono tracking-widest px-2.5 py-1 whitespace-nowrap border border-emerald-500/20 uppercase flex items-center gap-1">
-                  <RefreshCw className="w-2.5 h-2.5 animate-spin text-emerald-400" />
-                  FACIAL SCAN IN PROGRESS
-                </div>
-              </div>
-
-              <div className="text-center mt-5" id="mascot-profile-text">
-                <span className="text-xs font-mono tracking-[0.2em] uppercase text-zinc-900 font-bold block animate-pulse">
-                  SCANNING MUSIC EMOTIONS...
-                </span>
-                <span className="text-[10px] font-mono tracking-wider uppercase text-zinc-400 mt-1.5 block">
-                  Keep your face centered to match your customized music character
-                </span>
-              </div>
-            </div>
-          )}
-
-          {calibrationState === 'roulette_scrolling' && (
+          {onboardingState === 'roulette_scrolling' && (
             <div className="flex flex-col items-center justify-center py-4 shrink-0 animate-fade-in" id="row-top-mascot-scrolling">
               
               {/* Roulette Horizontal Strip Container */}
@@ -417,7 +333,7 @@ export default function DialHome({
             </div>
           )}
 
-          {calibrationState === 'calibrated' && (
+          {onboardingState === 'calibrated' && (
             <div className="flex flex-col items-center justify-center py-4 shrink-0" id="row-top-mascot-calibrated">
               {/* Fade-in responsive calibrated layout */}
               <motion.div 
@@ -453,7 +369,7 @@ export default function DialHome({
 
                 <div className="w-full max-w-xl mt-6" id="homepage-zero-note-prompt">
                   <label className="block text-[9px] font-mono font-black uppercase tracking-[0.22em] text-zinc-500 mb-2">
-                    Describe Your Driving Sound
+                    Describe Your Zero Note Mix
                   </label>
                   <textarea
                     value={naturalPrompt}
@@ -489,16 +405,15 @@ export default function DialHome({
                   </button>
 
                   <div className="flex gap-2">
-                    {/* Clear/Reset button to scanning sequence */}
+                    {/* Replay button for the persona intro sequence */}
                     <button
                       onClick={() => {
-                        localStorage.removeItem('aura_is_calibrated');
-                        setCalibrationState('idle');
+                        setOnboardingState('welcome');
                       }}
                       className="px-3 py-3 text-[9px] font-mono font-bold uppercase text-zinc-400 hover:text-rose-600 hover:border-rose-600 transition-all duration-200 cursor-pointer border border-zinc-200 bg-white"
-                      title="Re-scan face to synchronize a new mood profile!"
+                      title="Replay the Zero Note persona intro."
                     >
-                      Re-Scan
+                      Replay Intro
                     </button>
                   </div>
                 </div>
@@ -570,8 +485,8 @@ export default function DialHome({
 
       {/* Decorative credit lines (fully simplified/no decorative slop text) */}
       <div className="w-full flex justify-between items-center text-[8px] font-mono text-zinc-400 mt-2 shrink-0 border-t border-zinc-100 pt-1" id="home-footer-decorative">
-        <span>AURA ENGINE v1.2</span>
-        <span>LISTENER MATCH MODE ENABLED</span>
+        <span>ZERO NOTE ENGINE v1.2</span>
+        <span>DRIVER MATCH MODE ENABLED</span>
         <span>GALLERY STUDIO PROJECT</span>
       </div>
 
@@ -590,7 +505,7 @@ export default function DialHome({
                 <div>
                   <h2 className="text-sm font-bold font-mono text-black uppercase tracking-widest flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500 animate-spin duration-3000" />
-                    AURA PERSONALITY SYNC SYSTEM
+                    ZERO NOTE DRIVER SYNC SYSTEM
                   </h2>
                   <p className="text-[9px] font-mono text-zinc-400 uppercase mt-0.5 tracking-wider">
                     Music taste profile matching engine
@@ -801,7 +716,7 @@ export default function DialHome({
       {/* Generator Modal Dialog Popup */}
       <AnimatePresence>
         {isGeneratorOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs" id="aura-generator-modal">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs" id="zero-note-generator-modal">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -818,7 +733,7 @@ export default function DialHome({
 
               <h3 className="text-xs font-bold font-mono text-black uppercase tracking-widest mb-4 border-b border-black pb-2 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
-                AURA DIALOGUE CONSOLE
+                ZERO NOTE DIALOGUE CONSOLE
               </h3>
 
               {/* Flat Navigation Tabs inside the Box */}
@@ -840,7 +755,7 @@ export default function DialHome({
                   ))}
                 </div>
                 <div className="text-[9px] font-mono text-zinc-400 tracking-widest uppercase hidden sm:block">
-                  AURA DIALOGUE
+                  ZERO NOTE DIALOGUE
                 </div>
               </div>
 

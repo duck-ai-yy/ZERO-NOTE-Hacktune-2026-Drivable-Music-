@@ -1,9 +1,6 @@
 {
-  "name": "ZERO NOTE",
-  "description": "An interactive mood calibrator and real-time generative music synthesizer mapping personal emotional resonance with custom chord progressions.",
-  "requestFramePermissions": [
-    "camera"
-  ],
+  "name": "Zero Note",
+  "description": "A personal adaptive music system that turns a driving mood prompt into a playable recommendation and downloadable adaptive music package.",
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

@@ -383,7 +383,7 @@ export default function KnowledgeGraph({
   const handleExport = () => {
     try {
       const exportData = {
-        scanned_aura: moodDetected,
+        zero_note_mood: moodDetected,
         personality_profile: activeProfile.name,
         profile_sub: activeProfile.subName,
         generation_date: new Date().toISOString(),
@@ -406,7 +406,7 @@ export default function KnowledgeGraph({
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `aura_synthesis_map_${moodDetected.toLowerCase().replace(/\s+/g, '_')}.json`);
+      downloadAnchor.setAttribute("download", `zero_note_synthesis_map_${moodDetected.toLowerCase().replace(/\s+/g, '_')}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -609,7 +609,7 @@ export default function KnowledgeGraph({
               <div className="mt-4">
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <span className="text-[10px] font-mono font-bold uppercase text-zinc-500">
-                    {demoPipelineJob?.message || 'Ready to generate Drivable package'}
+                    {demoPipelineJob?.message || 'Ready to generate Zero Note package'}
                   </span>
                   <span className="text-[10px] font-mono font-black text-black">
                     {demoPipelineJob?.progress || 0}%
@@ -667,7 +667,7 @@ export default function KnowledgeGraph({
                   ) : (
                     <Download className="w-3.5 h-3.5" />
                   )}
-                  <span>{demoPipelineJob?.status === 'done' ? 'Download Drivable ZIP' : 'Generate Drivable ZIP'}</span>
+                  <span>{demoPipelineJob?.status === 'done' ? 'Download Zero Note ZIP' : 'Generate Zero Note ZIP'}</span>
                 </button>
               </div>
             </motion.div>
@@ -735,7 +735,7 @@ export default function KnowledgeGraph({
                       {currentTrack.title}
                     </h4>
                     <p className="text-[10px] text-zinc-400 font-mono mt-0.5 truncate">
-                      {currentTrack.artist === "Aura Synthesizer" ? "✧ AI Synth" : currentTrack.artist}
+                      {currentTrack.artist === "Zero Note Synthesizer" ? "✧ AI Synth" : currentTrack.artist}
                     </p>
                   </div>
                   
@@ -906,7 +906,7 @@ export default function KnowledgeGraph({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-black pb-3" id="tracks-deck-header">
             <div>
               <h3 className="text-2xl md:text-3xl font-display uppercase text-fuchsia-500 tracking-wide flex flex-wrap items-center gap-2 [text-shadow:2px_2px_0px_#000000] leading-tight">
-                <span>Top 3 Drivable Music Picks</span>
+                <span>Top 3 Zero Note Picks</span>
                 <span className="px-2.5 py-1 bg-fuchsia-500 text-white text-[10px] rounded-none tracking-widest border-2 border-black shadow-[2px_2px_0px_#000000] [text-shadow:none] font-mono font-black">
                   Curated
                 </span>
@@ -995,7 +995,7 @@ export default function KnowledgeGraph({
                           {track.title}
                         </h4>
                         <p className="text-[10px] text-zinc-400 font-mono mt-0.5 truncate uppercase">
-                          {track.artist === "Aura Synthesizer" ? "✧ AI Synth" : track.artist}
+                          {track.artist === "Zero Note Synthesizer" ? "✧ AI Synth" : track.artist}
                         </p>
                       </div>
                     </div>
@@ -1045,7 +1045,7 @@ export default function KnowledgeGraph({
                         ) : (
                           <Download className="w-3.5 h-3.5" />
                         )}
-                        <span>{demoPipelineJob?.status === 'done' ? 'Download Drivable ZIP' : 'Export Drivable ZIP'}</span>
+                        <span>{demoPipelineJob?.status === 'done' ? 'Download Zero Note ZIP' : 'Export Zero Note ZIP'}</span>
                       </button>
                     )}
                   </div>

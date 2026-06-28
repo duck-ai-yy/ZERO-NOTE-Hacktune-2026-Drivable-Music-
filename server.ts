@@ -224,8 +224,8 @@ const CYANITE_BASE_URL = "https://rest-api.cyanite.ai/v1";
 const DEMO_TRACK = {
   id: "drivable-demo-final",
   title: "Latin Sunrise",
-  artist: "Drivable Music x LALAL.AI x Cyanite",
-  album: "Hackatune 2026 Drivable Music Package",
+  artist: "Zero Note x LALAL.AI x Cyanite",
+  album: "Hackatune 2026 Zero Note Package",
   coverUrl: "",
   audioUrl: "/audio/latin-sunrise-full-mix.wav",
   duration: 36,
@@ -534,7 +534,7 @@ async function runDemoPipeline(job: DemoPipelineJob) {
 
     job.status = "packaging";
     job.progress = 88;
-    job.message = "Packaging verified drivable ZIP";
+    job.message = "Packaging verified Zero Note ZIP";
     updateStep(job, "package", "running", "Checking final-drivable-demo-package.zip.");
     await sleep(500);
     if (!fs.existsSync(DEMO_PACKAGE_PATH)) {
@@ -544,7 +544,7 @@ async function runDemoPipeline(job: DemoPipelineJob) {
 
     job.status = "done";
     job.progress = 100;
-    job.message = "Drivable package ready";
+    job.message = "Zero Note package ready";
     job.downloadUrl = `/api/demo-pipeline/${job.id}/download`;
   } catch (error: any) {
     job.status = "error";
@@ -560,6 +560,11 @@ async function runDemoPipeline(job: DemoPipelineJob) {
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT || 3000);
+
+  app.use((_req, res, next) => {
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+  });
 
   app.use(express.json());
 
@@ -640,7 +645,7 @@ async function startServer() {
       const { mode, naturalPrompt, seedTrackIds, taste } = req.body;
       
       let moodDetected = "Cozy Calm";
-      let explanation = "We've crafted a custom calming soundscape using our local synth parameters to keep your aura bright.";
+      let explanation = "We've crafted a custom calming soundscape using our local synth parameters to shape your Zero Note mix.";
       let customTracks: any[] = [];
       let selectedCatalogIds: string[] = [];
 
@@ -651,7 +656,7 @@ async function startServer() {
             {
               id: "custom-reflective-1",
               title: "Lament of the Waves",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 180,
               energy: 0.22,
@@ -672,7 +677,7 @@ async function startServer() {
             {
               id: "custom-reflective-2",
               title: "Soft Rain Silhouette",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 165,
               energy: 0.35,
@@ -693,7 +698,7 @@ async function startServer() {
             {
               id: "custom-reflective-3",
               title: "Solitude Echoes",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 154,
               energy: 0.15,
@@ -714,7 +719,7 @@ async function startServer() {
             {
               id: "custom-reflective-4",
               title: "After the Storm",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 192,
               energy: 0.4,
@@ -733,12 +738,12 @@ async function startServer() {
               }
             }
           ];
-        } else if (mood === "Uplifting Aura") {
+        } else if (mood === "Uplifting Drive") {
           return [
             {
               id: "custom-uplifting-1",
               title: "Electric Sunrise",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 172,
               energy: 0.82,
@@ -759,7 +764,7 @@ async function startServer() {
             {
               id: "custom-uplifting-2",
               title: "Nebula Waltz",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 160,
               energy: 0.72,
@@ -780,7 +785,7 @@ async function startServer() {
             {
               id: "custom-uplifting-3",
               title: "Golden Hour Dance",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 148,
               energy: 0.65,
@@ -801,7 +806,7 @@ async function startServer() {
             {
               id: "custom-uplifting-4",
               title: "Spark Generator",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 135,
               energy: 0.78,
@@ -825,7 +830,7 @@ async function startServer() {
             {
               id: "custom-serenity-1",
               title: "Sandalwood Air",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 220,
               energy: 0.12,
@@ -846,7 +851,7 @@ async function startServer() {
             {
               id: "custom-serenity-2",
               title: "Pillow Clouds",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 200,
               energy: 0.18,
@@ -867,7 +872,7 @@ async function startServer() {
             {
               id: "custom-serenity-3",
               title: "Moonlit Tide",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 185,
               energy: 0.25,
@@ -888,7 +893,7 @@ async function startServer() {
             {
               id: "custom-serenity-4",
               title: "Restorative Resonance",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 174,
               energy: 0.3,
@@ -912,7 +917,7 @@ async function startServer() {
             {
               id: "custom-focus-1",
               title: "Deep Work Cycles",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 160,
               energy: 0.42,
@@ -933,7 +938,7 @@ async function startServer() {
             {
               id: "custom-focus-2",
               title: "Acoustic Terminal",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 154,
               energy: 0.38,
@@ -954,7 +959,7 @@ async function startServer() {
             {
               id: "custom-focus-3",
               title: "Abstract Logic",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 145,
               energy: 0.48,
@@ -975,7 +980,7 @@ async function startServer() {
             {
               id: "custom-focus-4",
               title: "Monospace Horizon",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 170,
               energy: 0.35,
@@ -1000,7 +1005,7 @@ async function startServer() {
             {
               id: "custom-cozy-1",
               title: "Cosmic Driftwood",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 180,
               energy: 0.38,
@@ -1021,7 +1026,7 @@ async function startServer() {
             {
               id: "custom-cozy-2",
               title: "Starlight Dust",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 196,
               energy: 0.28,
@@ -1042,7 +1047,7 @@ async function startServer() {
             {
               id: "custom-cozy-3",
               title: "Warm Glitch",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 154,
               energy: 0.45,
@@ -1063,7 +1068,7 @@ async function startServer() {
             {
               id: "custom-cozy-4",
               title: "Tethered Satellite",
-              artist: "Aura Synthesizer",
+              artist: "Zero Note Synthesizer",
               album: "Local Synth Suite",
               duration: 168,
               energy: 0.32,
@@ -1095,9 +1100,9 @@ async function startServer() {
           customTracks = createCustomTracks("Reflective Slate");
           selectedCatalogIds = ["default-5", "default-1", "default-3", "default-4"];
         } else if (lowerPrompt.includes("happy") || lowerPrompt.includes("excited") || lowerPrompt.includes("joy") || lowerPrompt.includes("glad") || lowerPrompt.includes("energetic") || lowerPrompt.includes("dance")) {
-          moodDetected = "Uplifting Aura";
+          moodDetected = "Uplifting Drive";
           explanation = "Radiant, high-energy harmonic frequencies synthesized locally to synchronize with your vibrant spirit.";
-          customTracks = createCustomTracks("Uplifting Aura");
+          customTracks = createCustomTracks("Uplifting Drive");
           selectedCatalogIds = ["default-2", "default-6", "default-8", "default-4"];
         } else if (lowerPrompt.includes("chill") || lowerPrompt.includes("relax") || lowerPrompt.includes("sleep") || lowerPrompt.includes("calm") || lowerPrompt.includes("quiet") || lowerPrompt.includes("meditat")) {
           moodDetected = "Deep Serenity";
@@ -1126,7 +1131,7 @@ async function startServer() {
         if (hasHighEnergy) {
           moodDetected = "Vibrant Retro";
           explanation = "Dynamic pulse tracks synthesized specifically to build on the energetic seeds you selected.";
-          customTracks = createCustomTracks("Uplifting Aura");
+          customTracks = createCustomTracks("Uplifting Drive");
           selectedCatalogIds = DEFAULT_CATALOG.filter(t => !seedTrackIds?.includes(t.id)).map(t => t.id).slice(0, 4);
         } else if (hasLowEnergy) {
           moodDetected = "Quiet Zen";
@@ -1148,7 +1153,7 @@ async function startServer() {
         if (energyVal > 0.6) {
           moodDetected = "Kinetic Spark";
           explanation = `High-energy synthesis (BPM 110+) configured to match your requested energy value of ${(energyVal * 100).toFixed(0)}%.`;
-          customTracks = createCustomTracks("Uplifting Aura");
+          customTracks = createCustomTracks("Uplifting Drive");
           selectedCatalogIds = ["default-2", "default-8", "default-6", "default-4"];
         } else if (energyVal < 0.35) {
           moodDetected = "Sandalwood Drift";
@@ -1164,7 +1169,7 @@ async function startServer() {
       } 
       // 4. Fallback Default
       else {
-        moodDetected = "Ambient Aura";
+        moodDetected = "Ambient Drive";
         explanation = "A default serene palette crafted with gentle acoustic layers to optimize your emotional space.";
         customTracks = createCustomTracks("Cosmic Calm");
         selectedCatalogIds = ["default-1", "default-3", "default-4", "default-5"];
