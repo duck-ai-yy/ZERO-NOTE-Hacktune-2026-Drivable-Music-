@@ -1,6 +1,6 @@
 # Zero Note
 
-Zero Note turns any music you love into adaptive music your car can feel.
+Zero Note turns any music you love into drivable music in the car.
 
 It is a personal adaptive music system for the car: choose or describe the music you want, then receive a Drivable-ready package that makes your driving behavior part of the performance.
 
